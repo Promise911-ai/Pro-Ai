@@ -6,6 +6,9 @@ const OpenAI = require('openai');
 const fs = require('fs');
 const path = require('path');
 
+require('http')
+    .createServer((req, res) => res.end('Bot is running'))
+    .listen(process.env.PORT || 3000, '0.0.0.0');
 // Use a persistent directory for auth state
 const AUTH_DIR = process.env.AUTH_DIR || './auth_info';
 
