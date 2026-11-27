@@ -39,7 +39,6 @@ class WhatsAppBot {
       logger: pino({ level: 'info' }), // Increase log level for debugging
       auth: state,
       generateHighQualityLinkPreview: true,
-      printQRInTerminal: true // QR will print to Render logs
     });
 
     this.client.ev.on('creds.update', saveCreds);
