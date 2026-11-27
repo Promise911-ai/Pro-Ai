@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: whatsapp-ai-bot
+    runtime: docker
+    plan: starter            # persistent disks need a paid plan
+    healthCheckPath: /health
+    disk:
+      name: wa-session
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: AUTH_DIR
+        value: /data/auth_info
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: AI_MODEL
+        value: openai/gpt-4o-mini
+      - key: OWNER_NUMBER
+        sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true
